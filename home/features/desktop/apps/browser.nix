@@ -211,23 +211,24 @@ in
         userContent = ''
           /* Catppuccin Mocha Blue userContent.css */
           @media (prefers-color-scheme: dark) {
-
             /* Common variables affecting all pages */
             @-moz-document url-prefix("about:") {
               :root {
                 --in-content-page-color: #cdd6f4 !important;
                 --color-accent-primary: #89b4fa !important;
-                --color-accent-primary-hover: rgb(163, 197, 251) !important;
-                --color-accent-primary-active: rgb(138, 153, 250) !important;
+                --color-accent-primary-hover: #89b4fa !important;
+                --color-accent-primary-active: #89b4fa !important;
                 background-color: #1e1e2e !important;
                 --in-content-page-background: #1e1e2e !important;
+                --background-color-canvas: #1e1e2e !important;
               }
 
+              input {
+                background-color: #313244 !important;
+              }
             }
 
-            /* Variables and styles specific to about:newtab and about:home */
             @-moz-document url("about:newtab"), url("about:home") {
-
               :root {
                 --newtab-background-color: #1e1e2e !important;
                 --newtab-background-color-secondary: #313244 !important;
@@ -284,8 +285,6 @@ in
 
               groupbox, moz-card {
                 background: #1e1e2e !important;
-                padding: 1.6rem !important;
-                border-radius: 8px !important;
               }
 
               button,
@@ -356,7 +355,7 @@ in
                 --fingerprinter-color: #f9e2af !important;
                 --cryptominer-color: #b4befe !important;
                 --tracker-color: #a6e3a1 !important;
-                --in-content-primary-button-background-hover: rgb(81, 83, 105) !important;
+                --in-content-primary-button-background-hover: #45475a !important;
                 --in-content-primary-button-text-color-hover: #cdd6f4 !important;
                 --in-content-primary-button-background: #45475a !important;
                 --in-content-primary-button-text-color: #cdd6f4 !important;
@@ -365,6 +364,11 @@ in
               .card {
                 background-color: #313244 !important;
               }
+            }
+
+            ::selection {
+              background-color: #313244 !important;
+              color: #cdd6f4 !important;
             }
           }
         '';
