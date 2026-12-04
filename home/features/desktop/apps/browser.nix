@@ -367,8 +367,8 @@ in
             }
 
             ::selection {
-              background-color: #313244 !important;
-              color: #cdd6f4 !important;
+              background-color: #8aadf4 !important;
+              color: #1e1e2e !important;
             }
           }
         '';
