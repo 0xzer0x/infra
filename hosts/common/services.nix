@@ -17,7 +17,6 @@
       audio.enable = true;
       pulse.enable = true;
       alsa.enable = true;
-      jack.enable = true;
     };
 
     # Enable touchpad support (enabled default in most desktopManager)
