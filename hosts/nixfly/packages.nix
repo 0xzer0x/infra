@@ -5,7 +5,6 @@
     sof-firmware
     batsignal
     brightnessctl
-    nvtopPackages.intel
     bluez
     wireshark
   ];

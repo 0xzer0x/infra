@@ -74,5 +74,6 @@
     nix-output-monitor
     nvd
     tuicr
+    nvtop
   ];
 }
