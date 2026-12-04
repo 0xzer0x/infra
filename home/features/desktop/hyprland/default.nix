@@ -79,7 +79,6 @@ in
 
     programs.hyprland-qt-support.enable = true;
 
-    catppuccin.hyprland.enable = false;
     wayland.windowManager.hyprland = {
       enable = true;
       xwayland.enable = true;
@@ -99,9 +98,9 @@ in
             border_size = 2;
             allow_tearing = false;
             layout = "master";
-            col = {
-              active_border = "rgb(89b4fa)";
-              inactive_border = "rgb(45475a)";
+            col = mapAttrs (_: value: lib.mkLuaInline value) {
+              active_border = "colors.blue";
+              inactive_border = "colors.surface1";
             };
           };
 
