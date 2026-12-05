@@ -16,18 +16,15 @@ in
       kdePackages.breeze
     ];
 
-    xdg.configFile."qt6ct/colors/Catppuccin-Mocha.conf" = {
-      enable = true;
-      source = "${pkgs.catppuccin-qt5ct}/share/qt6ct/colors/catppuccin-mocha-blue.conf";
-    };
+    xdg.configFile."qt6ct/colors/colorscheme.conf".source = config.lib.colorscheme.file "qtct.conf";
 
     qt.qt6ctSettings = {
       Appearance = {
         style = "Breeze";
-        icon_theme = "Papirus-Dark";
+        icon_theme = config.features.colorscheme.icons.name;
         standard_dialogs = "default";
         custom_palette = true;
-        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/Catppuccin-Mocha.conf";
+        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/colorscheme.conf";
       };
 
       Fonts = {

@@ -20,7 +20,7 @@ in
 
     xdg.configFile."posting/config.yaml" = {
       source = yaml.generate "posting-config.yaml" {
-        theme = "catppuccin-mocha";
+        theme = config.features.colorscheme.apps.posting;
       };
     };
   };

@@ -18,8 +18,6 @@ in
   ];
 
   config = mkIf cfg.enable {
-    # NOTE: Disable default catppuccin qt theme
-    catppuccin.kvantum.enable = false;
     qt = {
       enable = true;
       platformTheme.name = "qtct";
@@ -28,9 +26,8 @@ in
 
     # NOTE: Fix KDE applications theming and icons
     # Ref: https://github.com/DarkKronicle/nazarick/blob/cd4d87d2399f3025bc618ecf1b5471804010b7a2/modules/home/gui/qt/default.nix#L127
-    xdg.configFile."kdeglobals" = {
-      enable = true;
-      text =
+    xdg.configFile."kdeglobals".source = pkgs.concatText "kdeglobals" [
+      (pkgs.writeText "kdeglobals-settings" (
         lib.generators.toINI { } {
           General = {
             TerminalApplication = config.features.desktop.terminal.default;
@@ -42,15 +39,11 @@ in
             ColorScheme = "*";
           };
           Icons = {
-            Theme = "Papirus-Dark";
+            Theme = config.features.colorscheme.icons.name;
           };
         }
-        + (builtins.readFile "${
-          pkgs.catppuccin-kde.override {
-            flavour = [ "mocha" ];
-            accents = [ "blue" ];
-          }
-        }/share/color-schemes/CatppuccinMochaBlue.colors");
-    };
+      ))
+      (config.lib.colorscheme.file "kdeglobals.colors")
+    ];
   };
 }

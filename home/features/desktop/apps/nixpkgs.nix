@@ -30,7 +30,6 @@ in
     ];
 
     # NOTE: Media player
-    catppuccin.mpv.enable = false;
     home.sessionVariables.VIDEO = "mpv";
     programs.mpv = {
       enable = true;
@@ -131,7 +130,7 @@ in
         menubar-visible=false
 
         [org/xfce/mousepad/preferences/view]
-        color-scheme='catppuccin-mocha-blue'
+        color-scheme='${config.features.colorscheme.gtksourceview.id}'
         use-default-monospace-font=false
         font-name='monospace 11'
         show-line-numbers=true

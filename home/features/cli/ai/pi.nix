@@ -48,7 +48,7 @@ in
       };
 
       settings = {
-        theme = "catppuccin-mocha";
+        theme = config.features.colorscheme.apps.pi;
         defaultProvider = "sovereigneg";
         defaultModel = "kimi-k2.6";
         extensions = [

@@ -19,16 +19,11 @@
       allowUnfreePredicate = _: true;
     };
 
-    overlays =
-      let
-        homeManagerOverlays = import ../overlays { inherit config; };
-      in
-      [
-        outputs.overlays.additions
-        outputs.overlays.modifications
-        outputs.overlays.stable-packages
-        homeManagerOverlays.additions
-      ];
+    overlays = [
+      outputs.overlays.additions
+      outputs.overlays.modifications
+      outputs.overlays.stable-packages
+    ];
   };
 
   # NOTE: Sets default XDG directories environment variables

@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, highlightColor }:
 
 let
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
@@ -18,7 +18,7 @@ pkgs.writeShellScriptBin "audioctl" ''
     [@DEFAULT_SOURCE@]=audio-input-microphone-high-symbolic
   )
 
-  __HL_CLR="#b4befe"
+  __HL_CLR="${highlightColor}"
   _DEVICE=""
 
   __audio-percentage() {
