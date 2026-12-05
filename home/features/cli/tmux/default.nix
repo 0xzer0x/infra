@@ -67,6 +67,8 @@ in
         set -g extended-keys-format csi-u
         # Prefix mode keybind
         set -g prefix C-g
+        # Don't pass bells to the terminal (no bell sound)
+        set -g bell-action none
 
         ${
           # NOTE: Yazi Tmux fixes
