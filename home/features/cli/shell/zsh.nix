@@ -7,6 +7,7 @@
 
 let
   cfg = config.features.cli.shell;
+  inherit (config.lib.colorscheme) palette;
 in
 {
   options.features.cli.shell.zsh = {
@@ -36,8 +37,8 @@ in
 
       sessionVariables = {
         # NOTE: ZSH VI mode configuration
-        ZVM_VI_HIGHLIGHT_FOREGROUND = "#cdd6f4";
-        ZVM_VI_HIGHLIGHT_BACKGROUND = "#45475a";
+        ZVM_VI_HIGHLIGHT_FOREGROUND = palette.foreground;
+        ZVM_VI_HIGHLIGHT_BACKGROUND = palette.selection;
         # NOTE: Use system-wide QEMU - virsh(1)
         LIBVIRT_DEFAULT_URI = "qemu:///system";
       };

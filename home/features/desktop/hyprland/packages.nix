@@ -12,7 +12,6 @@ in
 {
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
-      overlayPackages.papirus-icon-theme
       xdg-utils
       xdg-launch
       xdg-user-dirs
@@ -41,7 +40,7 @@ in
       settings = {
         global = {
           font = "monospace, 10";
-          icon_theme = "Papirus-Dark";
+          icon_theme = config.features.colorscheme.icons.name;
           separator_color = "frame";
           offset = "(5, 5)";
           frame_width = 2;

@@ -1,7 +1,3 @@
-@import "./catppuccin.css";
-
-@define-color accent @blue;
-
 * {
   font-family: monospace;
   font-size: 14px;
@@ -19,18 +15,18 @@ menu * {
 }
 
 .modules-left {
-  background-color: @base;
+  background-color: @background;
   padding: 0px 0px 0px 0px;
 }
 
 .modules-right {
-  background-color: @base;
+  background-color: @background;
   padding: 0px 0px 0px 0px;
 }
 
 window#waybar {
-  background-color: @surface0;
-  color: @text;
+  background-color: @lighter_background;
+  color: @foreground;
 }
 
 #workspaces {
@@ -39,12 +35,12 @@ window#waybar {
 
 #workspaces button {
   padding: 0 5px;
-  color: @text;
+  color: @foreground;
 }
 
 #workspaces button.active {
-  background-color: @surface0;
-  color: @text;
+  background-color: @lighter_background;
+  color: @foreground;
 }
 
 #pulseaudio,
@@ -55,14 +51,14 @@ window#waybar {
 #clock,
 #tray {
   background-color: transparent;
-  color: @text;
+  color: @foreground;
   margin: 0px;
 }
 
 #window {
   padding-left: 4px;
-  background-color: @surface0;
-  color: @text;
+  background-color: @lighter_background;
+  color: @foreground;
 }
 
 #tray {
@@ -75,7 +71,7 @@ window#waybar {
 }
 
 #keyboard-state label.locked {
-  color: @peach;
+  color: @orange;
 }
 
 #network {

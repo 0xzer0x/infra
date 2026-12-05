@@ -1,0 +1,148 @@
+/* userChrome.css rendered from the colorscheme palette */
+@media (prefers-color-scheme: dark) {
+  :root,
+  :host,
+  :host *, :root *, *, * *,
+  .container, .sticky-container, #toolbar, #prefs {
+    --zen-colors-primary: #{{lighter_background.hex}} !important;
+    --zen-primary-color: #{{accent.hex}} !important;
+    --zen-colors-secondary: #{{lighter_background.hex}} !important;
+    --zen-colors-tertiary: #{{dark_background.hex}} !important;
+    --zen-colors-border: #{{accent.hex}} !important;
+    --toolbarbutton-icon-fill: #{{accent.hex}} !important;
+    --lwt-text-color: #{{foreground.hex}} !important;
+    --toolbar-field-color: #{{foreground.hex}} !important;
+    --tab-selected-textcolor: #{{bright_blue.hex}} !important;
+    --toolbar-field-focus-color: #{{foreground.hex}} !important;
+    --toolbar-color: #{{foreground.hex}} !important;
+    --newtab-text-primary-color: #{{foreground.hex}} !important;
+    --arrowpanel-color: #{{foreground.hex}} !important;
+    --arrowpanel-background: #{{background.hex}} !important;
+    --zen-dialog-background: #{{background.hex}} !important;
+    --sidebar-text-color: #{{foreground.hex}} !important;
+    --lwt-sidebar-text-color: #{{foreground.hex}} !important;
+    --lwt-sidebar-background-color: #{{darker_background.hex}} !important;
+    --toolbar-bgcolor: #{{lighter_background.hex}} !important;
+    --newtab-background-color: #{{background.hex}} !important;
+    --zen-themed-toolbar-bg: #{{dark_background.hex}} !important;
+    --zen-main-browser-background: #{{dark_background.hex}} !important;
+    --toolbox-bgcolor-inactive: #{{dark_background.hex}} !important;
+    --zen-themed-toolbar-bg-transparent: #{{dark_background.hex}} !important;
+  }
+
+  .sidebar-placesTree {
+    background-color: #{{background.hex}} !important;
+  }
+
+  #historySwipeAnimationPreviousArrow,
+  #historySwipeAnimationNextArrow {
+    --swipe-nav-icon-primary-color: #{{magenta.hex}} !important;
+    --swipe-nav-icon-accent-color: #{{background.hex}}!important;
+  }
+
+  #zen-workspaces-button {
+    background-color: #{{background.hex}} !important;
+  }
+
+  #TabsToolbar {
+    background-color: #{{dark_background.hex}} !important;
+  }
+
+  .urlbar-background {
+    background-color: #{{background.hex}} !important;
+  }
+
+  .content-shortcuts {
+    background-color: #{{background.hex}} !important;
+    border-color: #{{accent.hex}} !important;
+  }
+
+  .urlbarView-url {
+    color: #{{accent.hex}} !important;
+  }
+
+  #zenEditBookmarkPanelFaviconContainer {
+    background: #{{darker_background.hex}} !important;
+  }
+
+  #zen-media-controls-toolbar {
+    & #zen-media-progress-bar {
+      &::-moz-range-track {
+        background: #{{lighter_background.hex}} !important;
+      }
+    }
+  }
+
+  toolbar .toolbarbutton-1 {
+    &:not([disabled]) {
+      &:is([open], [checked])
+        > :is(
+          .toolbarbutton-icon,
+          .toolbarbutton-text,
+          .toolbarbutton-badge-stack
+        ) {
+        fill: #{{darker_background.hex}};
+      }
+    }
+  }
+
+  .identity-color-blue {
+    --identity-tab-color: #{{accent.hex}} !important;
+    --identity-icon-color: #{{accent.hex}} !important;
+  }
+
+  .identity-color-turquoise {
+    --identity-tab-color: #{{cyan.hex}} !important;
+    --identity-icon-color: #{{cyan.hex}} !important;
+  }
+
+  .identity-color-green {
+    --identity-tab-color: #{{green.hex}} !important;
+    --identity-icon-color: #{{green.hex}} !important;
+  }
+
+  .identity-color-yellow {
+    --identity-tab-color: #{{yellow.hex}} !important;
+    --identity-icon-color: #{{yellow.hex}} !important;
+  }
+
+  .identity-color-orange {
+    --identity-tab-color: #{{orange.hex}} !important;
+    --identity-icon-color: #{{orange.hex}} !important;
+  }
+
+  .identity-color-red {
+    --identity-tab-color: #{{red.hex}} !important;
+    --identity-icon-color: #{{red.hex}} !important;
+  }
+
+  .identity-color-pink {
+    --identity-tab-color: #{{magenta.hex}} !important;
+    --identity-icon-color: #{{magenta.hex}} !important;
+  }
+
+  .identity-color-purple {
+    --identity-tab-color: #{{purple.hex}} !important;
+    --identity-icon-color: #{{purple.hex}} !important;
+  }
+
+  #zen-appcontent-navbar-container {
+    background-color: #{{dark_background.hex}} !important;
+  }
+
+  #commonDialog {
+    background-color: #{{dark_background.hex}} !important;
+  }
+
+  #zen-toast-container .zen-toast label,
+  #zen-toast-container .zen-toast button .button-icon,
+  #urlbar-search-mode-indicator,
+  .urlbarView .urlbarView-row[selected] *,
+  .urlbarView .urlbarView-row[selected] .urlbarView-title-separator::before {
+    color: #{{background.hex}} !important;
+  }
+
+  #zen-browser-background {
+    --zen-main-browser-background: #{{dark_background.hex}} !important;
+  }
+}

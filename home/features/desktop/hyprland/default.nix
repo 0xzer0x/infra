@@ -98,9 +98,9 @@ in
             border_size = 2;
             allow_tearing = false;
             layout = "master";
-            col = mapAttrs (_: value: lib.mkLuaInline value) {
-              active_border = "colors.blue";
-              inactive_border = "colors.surface1";
+            col = with config.lib.colorscheme; {
+              active_border = "rgb(${hex palette.accent})";
+              inactive_border = "rgb(${hex palette.selection})";
             };
           };
 

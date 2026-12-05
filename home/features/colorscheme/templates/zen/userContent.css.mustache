@@ -1,0 +1,162 @@
+/* userContent.css rendered from the colorscheme palette */
+@media (prefers-color-scheme: dark) {
+  /* Common variables affecting all pages */
+  @-moz-document url-prefix("about:") {
+    :root {
+      --in-content-page-color: #{{foreground.hex}} !important;
+      --color-accent-primary: #{{accent.hex}} !important;
+      --color-accent-primary-hover: #{{accent.hex}} !important;
+      --color-accent-primary-active: #{{accent.hex}} !important;
+      background-color: #{{background.hex}} !important;
+      --in-content-page-background: #{{background.hex}} !important;
+      --background-color-canvas: #{{background.hex}} !important;
+    }
+
+    input {
+      background-color: #{{lighter_background.hex}} !important;
+    }
+  }
+
+  @-moz-document url("about:newtab"), url("about:home") {
+    :root {
+      --newtab-background-color: #{{background.hex}} !important;
+      --newtab-background-color-secondary: #{{lighter_background.hex}} !important;
+      --newtab-element-hover-color: #{{lighter_background.hex}} !important;
+      --newtab-text-primary-color: #{{foreground.hex}} !important;
+      --newtab-wordmark-color: #{{foreground.hex}} !important;
+      --newtab-primary-action-background: #{{accent.hex}} !important;
+    }
+
+    .icon {
+      color: #{{accent.hex}} !important;
+    }
+
+    .search-wrapper .logo-and-wordmark .logo {
+      background: url("zen-logo-mocha.svg"), url("https://raw.githubusercontent.com/IAmJafeth/zen-browser/main/themes/Mocha/Blue/zen-logo-mocha.svg") no-repeat center !important;
+      display: inline-block !important;
+      height: 82px !important;
+      width: 82px !important;
+      background-size: 82px !important;
+    }
+
+    @media (max-width: 609px) {
+      .search-wrapper .logo-and-wordmark .logo {
+        background-size: 64px !important;
+        height: 64px !important;
+        width: 64px !important;
+      }
+    }
+
+    .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+      color: #{{accent.hex}} !important;
+    }
+
+    .top-site-outer .search-topsite {
+      background-color: #{{accent.hex}} !important;
+    }
+
+    .compact-cards .card-outer .card-context .card-context-icon.icon-download {
+      fill: #{{green.hex}} !important;
+    }
+  }
+
+  /* Variables and styles specific to about:preferences */
+  @-moz-document url-prefix("about:preferences") {
+    :root {
+      --zen-colors-tertiary: #{{dark_background.hex}} !important;
+      --in-content-text-color: #{{foreground.hex}} !important;
+      --link-color: #{{accent.hex}} !important;
+      --link-color-hover: #{{bright_blue.hex}} !important;
+      --zen-colors-primary: #{{lighter_background.hex}} !important;
+      --in-content-box-background: #{{lighter_background.hex}} !important;
+      --zen-primary-color: #{{accent.hex}} !important;
+    }
+
+    groupbox, moz-card {
+      background: #{{background.hex}} !important;
+    }
+
+    button,
+    groupbox menulist {
+      background: #{{lighter_background.hex}} !important;
+      color: #{{foreground.hex}} !important;
+    }
+
+    .main-content {
+      background-color: #{{darker_background.hex}} !important;
+    }
+
+    .identity-color-blue {
+      --identity-tab-color: #{{blue.hex}} !important;
+      --identity-icon-color: #{{blue.hex}} !important;
+    }
+
+    .identity-color-turquoise {
+      --identity-tab-color: #{{cyan.hex}} !important;
+      --identity-icon-color: #{{cyan.hex}} !important;
+    }
+
+    .identity-color-green {
+      --identity-tab-color: #{{green.hex}} !important;
+      --identity-icon-color: #{{green.hex}} !important;
+    }
+
+    .identity-color-yellow {
+      --identity-tab-color: #{{yellow.hex}} !important;
+      --identity-icon-color: #{{yellow.hex}} !important;
+    }
+
+    .identity-color-orange {
+      --identity-tab-color: #{{orange.hex}} !important;
+      --identity-icon-color: #{{orange.hex}} !important;
+    }
+
+    .identity-color-red {
+      --identity-tab-color: #{{red.hex}} !important;
+      --identity-icon-color: #{{red.hex}} !important;
+    }
+
+    .identity-color-pink {
+      --identity-tab-color: #{{magenta.hex}} !important;
+      --identity-icon-color: #{{magenta.hex}} !important;
+    }
+
+    .identity-color-purple {
+      --identity-tab-color: #{{purple.hex}} !important;
+      --identity-icon-color: #{{purple.hex}} !important;
+    }
+  }
+
+  /* Variables and styles specific to about:addons */
+  @-moz-document url-prefix("about:addons") {
+    :root {
+      --zen-dark-color-mix-base: #{{dark_background.hex}} !important;
+      --background-color-box: #{{background.hex}} !important;
+    }
+  }
+
+  /* Variables and styles specific to about:protections */
+  @-moz-document url-prefix("about:protections") {
+    :root {
+      --zen-primary-color: #{{background.hex}} !important;
+      --social-color: #{{purple.hex}} !important;
+      --coockie-color: #{{bright_cyan.hex}} !important;
+      --fingerprinter-color: #{{yellow.hex}} !important;
+      --cryptominer-color: #{{bright_blue.hex}} !important;
+      --tracker-color: #{{green.hex}} !important;
+      --in-content-primary-button-background-hover: #{{selection.hex}} !important;
+      --in-content-primary-button-text-color-hover: #{{foreground.hex}} !important;
+      --in-content-primary-button-background: #{{selection.hex}} !important;
+      --in-content-primary-button-text-color: #{{foreground.hex}} !important;
+    }
+
+    .card {
+      background-color: #{{lighter_background.hex}} !important;
+    }
+  }
+
+  ::selection {
+    background-color: #{{blue.hex}} !important;
+    color: #{{background.hex}} !important;
+  }
+}

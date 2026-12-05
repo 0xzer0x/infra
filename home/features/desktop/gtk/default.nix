@@ -8,6 +8,7 @@
 with lib;
 let
   cfg = config.features.desktop.gtk;
+  colorscheme = config.features.colorscheme;
 in
 {
   options.features.desktop.gtk.enable = mkEnableOption "Enable GTK theming";
@@ -15,11 +16,11 @@ in
   config = mkIf cfg.enable {
     gtk =
       let
-        extraCss = builtins.readFile ./gtk.css;
+        extraCss = config.lib.colorscheme.cssColors + builtins.readFile ./gtk.css;
       in
       {
         enable = true;
-        iconTheme.name = "Papirus-Dark";
+        iconTheme = { inherit (colorscheme.icons) package name; };
 
         cursorTheme = {
           name = "Adwaita";
@@ -68,8 +69,6 @@ in
       };
     };
 
-    xdg.dataFile."gtksourceview-4/styles/catppuccin.xml" = {
-      source = ./gtksourceview4-style.xml;
-    };
+    xdg.dataFile."gtksourceview-4/styles/colorscheme.xml".source = colorscheme.gtksourceview.file;
   };
 }

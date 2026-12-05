@@ -186,25 +186,25 @@ in
         #  ╩ ╩ ╩╚═╝╩ ╩╚═╝
         # ---------------
         # configure search highlight colors
-        set -gF copy-mode-match-style "bg=#{@thm_surface_1}"
-        set -gF copy-mode-current-match-style "bg=#{@thm_red} fg=#{@thm_bg}"
+        set -gF copy-mode-match-style "bg=#{@color_selection}"
+        set -gF copy-mode-current-match-style "bg=#{@color_red},fg=#{@color_background}"
 
         # configure status modules
-        set -g message-style "align=left,width=100%,fill=#181825"
-        set -g message-command-style "align=left,width=100%,fill=#181825"
+        set -gF message-style "align=left,width=100%,fill=#{@color_dark_background}"
+        set -gF message-command-style "align=left,width=100%,fill=#{@color_dark_background}"
         set -g window-status-separator ""
         set -g status-right ""
         set -g status-left-length 0
-        set -g status-left "#[fg=#{@thm_fg} bold] [#S] "
+        set -g status-left "#[fg=#{@color_foreground} bold] [#S] "
         set -ga status-left "\
-        #{?#{==:#{client_key_table},prefix},#[fg=#{@thm_red} bold]PREFIX,\
-        #{?#{==:#{pane_mode},copy-mode},#[fg=#{@thm_yellow} bold]COPY,\
-        #{?#{==:#{client_key_table},pane-mode},#[fg=#{@thm_peach} bold]PANE,\
-        #{?#{==:#{client_key_table},window-mode},#[fg=#{@thm_mauve} bold]WINDOW,\
-        #{?#{==:#{client_key_table},session-mode},#[fg=#{@thm_blue} bold]SESSION,\
-        #{?#{==:#{client_key_table},resize-mode},#[fg=#{@thm_rosewater} bold]RESIZE,\
-        #{?#{==:#{client_key_table},options-mode},#[fg=#{@thm_rosewater} bold]OPTIONS,\
-        #[fg=#{@thm_green} bold]NORMAL}}}}}}} "
+        #{?#{==:#{client_key_table},prefix},#[fg=#{@color_red} bold]PREFIX,\
+        #{?#{==:#{pane_mode},copy-mode},#[fg=#{@color_yellow} bold]COPY,\
+        #{?#{==:#{client_key_table},pane-mode},#[fg=#{@color_orange} bold]PANE,\
+        #{?#{==:#{client_key_table},window-mode},#[fg=#{@color_purple} bold]WINDOW,\
+        #{?#{==:#{client_key_table},session-mode},#[fg=#{@color_blue} bold]SESSION,\
+        #{?#{==:#{client_key_table},resize-mode},#[fg=#{@color_bright_foreground} bold]RESIZE,\
+        #{?#{==:#{client_key_table},options-mode},#[fg=#{@color_bright_foreground} bold]OPTIONS,\
+        #[fg=#{@color_green} bold]NORMAL}}}}}}} "
 
         # -------------------
         # ╔═╗╦  ╦ ╦╔═╗╦╔╗╔╔═╗

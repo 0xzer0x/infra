@@ -18,9 +18,6 @@ in
   ];
 
   config = mkIf cfg.enable {
-    # NOTE: Create a symlink to catppuccin theme in ~/.config/waybar/catppuccin.css
-    catppuccin.waybar.mode = "createLink";
-
     xdg.configFile."waybar/scripts" = {
       source = ./scripts;
       recursive = true;
@@ -34,7 +31,8 @@ in
     programs.waybar = {
       enable = true;
       systemd.enable = true;
-      style = ./style.css;
+      # NOTE: Palette roles prepended as @role colors
+      style = config.lib.colorscheme.cssColors + builtins.readFile ./style.css;
       settings.hyprland-statusbar = {
         layer = "top";
         height = 25;
