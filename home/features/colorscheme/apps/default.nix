@@ -12,5 +12,6 @@
     ./rofi.nix
     ./hyprtoolkit.nix
     ./newsboat.nix
+    ./vesktop.nix
   ];
 }

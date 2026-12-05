@@ -41,6 +41,8 @@ in
         bright_magenta = "#d3869b";
       };
 
+      files."vesktop.css" = ./vesktop.css;
+
       apps = {
         pi = "gruvbox-dark";
         posting = "gruvbox";
