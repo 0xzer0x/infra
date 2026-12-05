@@ -32,6 +32,7 @@ let
   mousepad = lib.getExe pkgs.mousepad;
   whatsapp = lib.getExe pkgs.whatsie;
   zathura = lib.getExe pkgs.zathura;
+  warp-taskbar = lib.getExe' pkgs.cloudflare-warp "warp-taskbar";
   restart-waybar = "${configHome}/hypr/scripts/restart-waybar";
 
   mod = "SUPER";
@@ -207,11 +208,6 @@ in
               key = "${mod} + SHIFT + P";
               action = ''hl.dsp.exec_cmd("passgen")'';
             }
-            # Toggle WARP
-            {
-              key = "${mod} + W";
-              action = ''hl.dsp.exec_cmd("warper")'';
-            }
             # Quit
             {
               key = "${mod} + Q";
@@ -351,6 +347,15 @@ in
                 action = ''
                   function()
                     hl.dispatch(hl.dsp.exec_cmd("${whatsapp}"))
+                    hl.dispatch(hl.dsp.submap("reset"))
+                  end
+                '';
+              }
+              {
+                key = "V";
+                action = ''
+                  function()
+                    hl.dispatch(hl.dsp.exec_cmd("${warp-taskbar}"))
                     hl.dispatch(hl.dsp.submap("reset"))
                   end
                 '';
