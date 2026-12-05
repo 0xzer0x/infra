@@ -68,7 +68,7 @@ in
         };
         "hypr/wall.png" = {
           enable = true;
-          source = ./wall.png;
+          source = config.features.colorscheme.wallpaper;
         };
       };
 
