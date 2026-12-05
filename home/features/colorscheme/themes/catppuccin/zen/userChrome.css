@@ -145,4 +145,15 @@
   #zen-browser-background {
     --zen-main-browser-background: #181825 !important;
   }
+
+  /* Little Zen window (links opened from other apps) */
+  :root {
+    --zen-little-window-open-background: #11111b !important;
+    --zen-little-window-open-color: #cdd6f4 !important;
+    --zen-little-window-open-muted-color: #6c7086 !important;
+    --zen-little-window-open-space-color: #89b4fa !important;
+    --zen-little-window-open-shortcut-background: #1e1e2e !important;
+    --zen-little-window-open-shortcut-color: #6c7086 !important;
+    --zen-little-window-container-background: #313244 !important;
+  }
 }
