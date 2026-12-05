@@ -41,16 +41,13 @@ in
         bright_magenta = "#d3869b";
       };
 
-      files."vesktop.css" = ./vesktop.css;
+      files = {
+        "vesktop.css" = ./vesktop.css;
+      };
 
       apps = {
         pi = "gruvbox-dark";
         posting = "gruvbox";
-      };
-
-      icons = {
-        package = pkgs.gruvbox-plus-icons;
-        name = "Gruvbox-Plus-Dark";
       };
 
       gtksourceview = {
@@ -65,10 +62,12 @@ in
       btop.settings.color_theme = "gruvbox_dark";
       kitty.themeFile = "gruvbox-dark";
       ghostty.settings.theme = "Gruvbox Dark";
+
       k9s = {
         skins.gruvbox-dark = "${pkgs.k9s.src}/skins/gruvbox-dark.yaml";
         settings.k9s.ui.skin = "gruvbox-dark";
       };
+
       yazi = {
         flavors.gruvbox-dark = ./yazi;
         theme.flavor = {
