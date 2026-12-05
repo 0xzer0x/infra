@@ -48,11 +48,6 @@ in
         posting = "gruvbox";
       };
 
-      icons = {
-        package = pkgs.gruvbox-plus-icons;
-        name = "Gruvbox-Plus-Dark";
-      };
-
       gtksourceview = {
         file = ./gtksourceview.xml;
         id = "gruvbox-dark";

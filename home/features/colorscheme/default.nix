@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 with lib;
 {
@@ -48,8 +48,16 @@ with lib;
     };
 
     icons = {
-      package = mkOption { type = types.package; };
-      name = mkOption { type = types.str; };
+      package = mkOption {
+        type = types.package;
+        default = pkgs.papirus-icon-theme;
+        description = "Icon theme package, themes may override it";
+      };
+      name = mkOption {
+        type = types.str;
+        default = "Papirus-Dark";
+        description = "Icon theme name";
+      };
     };
 
     wallpaper = mkOption {
