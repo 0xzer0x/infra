@@ -42,7 +42,10 @@ in
       };
 
       files = {
-        "vesktop.css" = ./vesktop.css;
+        "vesktop.css" = pkgs.fetchurl {
+          url = "https://github.com/shvedes/discord-gruvbox/raw/refs/heads/main/gruvbox-dark.theme.css";
+          hash = "sha256-80N1jUUwoAGA34U1KQtUZBwsX7mYO6NG4G7wm7UFNx0=";
+        };
       };
 
       apps = {
@@ -69,10 +72,15 @@ in
       };
 
       yazi = {
-        flavors.gruvbox-dark = ./yazi;
         theme.flavor = {
           dark = "gruvbox-dark";
           light = "gruvbox-dark";
+        };
+        flavors.gruvbox-dark = pkgs.fetchFromGitHub {
+          owner = "bennyyip";
+          repo = "gruvbox-dark.yazi";
+          rev = "71b03f6a382188a37e76d9e0b94332ee7146ea9c";
+          hash = "sha256-ctGclLIOVQIXSM+8RJL43hEx1C7ecxAgjPs7BzZHo4A=";
         };
       };
     };
