@@ -1,9 +1,14 @@
-/* Catppuccin Mocha Blue userChrome.css */
 @media (prefers-color-scheme: dark) {
   :root,
   :host,
-  :host *, :root *, *, * *,
-  .container, .sticky-container, #toolbar, #prefs {
+  :host *,
+  :root *,
+  *,
+  * *,
+  .container,
+  .sticky-container,
+  #toolbar,
+  #prefs {
     --zen-colors-primary: #313244 !important;
     --zen-primary-color: #89b4fa !important;
     --zen-colors-secondary: #313244 !important;
@@ -37,7 +42,7 @@
   #historySwipeAnimationPreviousArrow,
   #historySwipeAnimationNextArrow {
     --swipe-nav-icon-primary-color: #f2cdcd !important;
-    --swipe-nav-icon-accent-color: #1e1e2e!important;
+    --swipe-nav-icon-accent-color: #1e1e2e !important;
   }
 
   #zen-workspaces-button {
@@ -76,11 +81,7 @@
   toolbar .toolbarbutton-1 {
     &:not([disabled]) {
       &:is([open], [checked])
-        > :is(
-          .toolbarbutton-icon,
-          .toolbarbutton-text,
-          .toolbarbutton-badge-stack
-        ) {
+        > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
         fill: #11111b;
       }
     }
