@@ -77,6 +77,9 @@ in
       };
     };
 
-    xdg.configFile."eza/theme.yml".source = ./eza.yml;
+    xdg.configFile."eza/theme.yml".source = pkgs.fetchurl {
+      url = "https://github.com/eza-community/eza-themes/raw/21184b55bfe34e8473c8160f9de0c03e4f76857f/themes/gruvbox-dark.yml";
+      hash = "sha256-6vxzSQw2mq8oh0Es1LYmbbavuN0LFOg4Ch6u1G9dv4w=";
+    };
   };
 }
