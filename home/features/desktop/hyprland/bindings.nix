@@ -355,7 +355,7 @@ in
                 key = "V";
                 action = ''
                   function()
-                    hl.dispatch(hl.dsp.exec_cmd("${warp-taskbar}"))
+                    hl.dispatch(hl.dsp.exec_cmd("cd /tmp && ${warp-taskbar}"))
                     hl.dispatch(hl.dsp.submap("reset"))
                   end
                 '';
