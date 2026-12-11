@@ -83,4 +83,8 @@ in
   ];
 
   home-manager.users.youfathy = import ../../../home/youfathy/${config.networking.hostName};
+  # FIX: GVFS mount at ~/.gvfs (https://github.com/nix-community/home-manager/issues/10203)
+  systemd.services.home-manager-youfathy.environment = {
+    GIO_USE_VFS = "local";
+  };
 }
