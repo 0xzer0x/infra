@@ -59,26 +59,7 @@ in
   ];
 
   config = mkIf cfg.enable {
-    xdg = {
-      configFile = {
-        "hypr/scripts" = {
-          enable = true;
-          source = ./scripts;
-          recursive = true;
-        };
-        "hypr/wall.png" = {
-          enable = true;
-          source = config.features.colorscheme.wallpaper;
-        };
-      };
-
-      portal = {
-        extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
-      };
-    };
-
-    programs.hyprland-qt-support.enable = true;
-
+    xdg.portal.extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
     wayland.windowManager.hyprland = {
       enable = true;
       xwayland.enable = true;
@@ -153,15 +134,20 @@ in
         # NOTE: Auto-start
         on = [
           {
-            _args = [
-              "hyprland.start"
-              (lib.generators.mkLuaInline ''
-                function()
-                  hl.exec_cmd("${config.xdg.configHome}/hypr/scripts/wallpaper")
-                  hl.exec_cmd("${pkgs.wl-clipboard}/bin/wl-paste -t text --watch clipman store --max-items=50 --no-persist")
-                end
-              '')
-            ];
+            _args =
+              let
+                awww = lib.getExe pkgs.awww;
+                wl-paste = lib.getExe' pkgs.wl-clipboard "wl-paste";
+              in
+              [
+                "hyprland.start"
+                (lib.generators.mkLuaInline ''
+                  function()
+                    hl.exec_cmd("${awww} img -t none '${config.features.colorscheme.wallpaper}'")
+                    hl.exec_cmd("${wl-paste} -t text --watch clipman store --max-items=50 --no-persist")
+                  end
+                '')
+              ];
           }
         ];
       };

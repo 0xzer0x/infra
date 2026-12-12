@@ -62,8 +62,7 @@ with lib;
 
     wallpaper = mkOption {
       type = types.path;
-      default = ./wallpaper.png;
-      description = "Wallpaper image (PNG), themes may override it";
+      description = "Wallpaper image, themes may override it";
     };
 
     gtksourceview = {

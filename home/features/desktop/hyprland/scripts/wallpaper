@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-if ! awww query 1>/dev/null 2>&1; then
-  awww-daemon &
-fi
-
-awww img -t none "${XDG_CONFIG_HOME:-${HOME}/.config}/hypr/wall.png"

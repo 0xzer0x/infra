@@ -108,6 +108,8 @@ in
         file = ./gtksourceview.xml;
         id = "catppuccin-mocha-blue";
       };
+
+      wallpaper = ./wallpaper.png;
     };
   };
 }

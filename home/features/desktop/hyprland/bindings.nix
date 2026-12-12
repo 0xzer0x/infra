@@ -33,7 +33,6 @@ let
   whatsapp = lib.getExe pkgs.whatsie;
   zathura = lib.getExe pkgs.zathura;
   warp-taskbar = lib.getExe' pkgs.cloudflare-warp "warp-taskbar";
-  restart-waybar = "${configHome}/hypr/scripts/restart-waybar";
 
   mod = "SUPER";
   mkBind =
@@ -145,11 +144,6 @@ in
             {
               key = "${mod} + SHIFT + Return";
               action = ''hl.dsp.exec_cmd("${term}")'';
-            }
-            # Restart Waybar
-            {
-              key = "${mod} + SHIFT + W";
-              action = ''hl.dsp.exec_cmd("${restart-waybar}")'';
             }
             # File manager
             {

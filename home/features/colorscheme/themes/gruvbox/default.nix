@@ -57,6 +57,8 @@ in
         file = ./gtksourceview.xml;
         id = "gruvbox-dark";
       };
+
+      wallpaper = ./wallpaper.jpg;
     };
 
     # NOTE: Apps shipping their own gruvbox theme
