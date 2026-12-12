@@ -33,7 +33,6 @@ in
       mpv.enable = false;
       nvim.enable = false;
       tmux.enable = false;
-      vesktop.enable = false;
     };
 
     features.colorscheme = {
@@ -90,9 +89,9 @@ in
             accents = [ accent ];
           }
         }/share/color-schemes/Catppuccin${toSentenceCase flavor}${toSentenceCase accent}.colors";
+        # NOTE: Custom Zen browser CSS
         "zen/userContent.css" = ./zen/userContent.css;
         "zen/userChrome.css" = ./zen/userChrome.css;
-        "vesktop.css" = ./vesktop.css;
       };
 
       apps = {

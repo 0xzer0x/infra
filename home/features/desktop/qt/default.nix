@@ -29,18 +29,10 @@ in
     xdg.configFile."kdeglobals".source = pkgs.concatText "kdeglobals" [
       (pkgs.writeText "kdeglobals-settings" (
         lib.generators.toINI { } {
-          General = {
-            TerminalApplication = config.features.desktop.terminal.default;
-          };
-          Wallet = {
-            Enabled = false;
-          };
-          UiSettings = {
-            ColorScheme = "*";
-          };
-          Icons = {
-            Theme = config.features.colorscheme.icons.name;
-          };
+          Wallet.Enabled = false;
+          UiSettings.ColorScheme = "*";
+          General.TerminalApplication = config.features.desktop.terminal.default;
+          Icons.Theme = config.features.colorscheme.icons.name;
         }
       ))
       (config.lib.colorscheme.file "kdeglobals.colors")

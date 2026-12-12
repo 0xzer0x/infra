@@ -34,6 +34,9 @@ let
     };
 
   render =
+    let
+      mustache = getExe pkgs.mustache-go;
+    in
     name:
     pkgs.runCommandLocal (baseNameOf name)
       {
@@ -41,9 +44,7 @@ let
         passAsFile = [ "data" ];
       }
       ''
-        ${getExe pkgs.mustache-go} --allow-missing-variables=false "$dataPath" ${
-          ./templates + "/${name}.mustache"
-        } > $out
+        ${mustache} --allow-missing-variables=false "$dataPath" ${./templates + "/${name}.mustache"} > $out
       '';
 in
 {
