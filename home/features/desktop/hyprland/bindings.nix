@@ -25,7 +25,6 @@ let
   voltoggle = "audioctl sink toggle";
   mictoggle = "audioctl source toggle";
   files = "${term} yazi";
-  code = "${term} tmux -N new-session nvim";
   browser = lib.getExe' config.programs.zen-browser.package "zen-beta";
   slack = "${lib.getExe pkgs.slack} --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform=wayland";
   notes = "${lib.getExe pkgs.obsidian} --enable-features=WaylandWindowDecorations";
@@ -296,15 +295,6 @@ in
                 action = ''
                   function()
                     hl.dispatch(hl.dsp.exec_cmd("${browser}"))
-                    hl.dispatch(hl.dsp.submap("reset"))
-                  end
-                '';
-              }
-              {
-                key = "C";
-                action = ''
-                  function()
-                    hl.dispatch(hl.dsp.exec_cmd("${code}"))
                     hl.dispatch(hl.dsp.submap("reset"))
                   end
                 '';
