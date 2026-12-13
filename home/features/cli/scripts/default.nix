@@ -7,8 +7,7 @@
 {
   home.packages = [
     pkgs.bc
-    (import ./audioctl.nix {
-      inherit pkgs;
+    (pkgs.audioctl.override {
       highlightColor = config.features.colorscheme.palette.bright_blue;
     })
     (import ./passgen.nix { inherit pkgs; })

@@ -13,6 +13,9 @@ let
   terminalExtraArgs = if (terminalName == "kitty") then " --single-instance" else "";
   terminal = lib.getExe pkgs.${terminalName};
   term = "${terminal}${terminalExtraArgs}";
+  audioctl = lib.getExe (
+    pkgs.audioctl.override { highlightColor = config.features.colorscheme.palette.bright_blue; }
+  );
   menu = "${lib.getExe pkgs.rofi} -show drun -show-icons";
   passmenu = "${configHome}/rofi/runners/passmenu";
   powermenu = "${configHome}/rofi/runners/powermenu";
@@ -20,10 +23,10 @@ let
   screenshot = "${configHome}/rofi/runners/screenshot";
   screenrec = "${configHome}/rofi/runners/screenrec";
   pickemoji = "${configHome}/rofi/runners/pickemoji";
-  volup = "audioctl sink inc";
-  voldown = "audioctl sink dec";
-  voltoggle = "audioctl sink toggle";
-  mictoggle = "audioctl source toggle";
+  volup = "${audioctl} sink inc";
+  voldown = "${audioctl} sink dec";
+  voltoggle = "${audioctl} sink toggle";
+  mictoggle = "${audioctl} source toggle";
   files = "${term} yazi";
   browser = lib.getExe' config.programs.zen-browser.package "zen-beta";
   slack = "${lib.getExe pkgs.slack} --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform=wayland";

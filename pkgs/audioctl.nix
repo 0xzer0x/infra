@@ -1,11 +1,18 @@
-{ pkgs, highlightColor }:
+{
+  lib,
+  writeShellScriptBin,
+  wireplumber,
+  libnotify,
+  gnugrep,
+  highlightColor ? "#ffffff",
+}:
 
 let
-  wpctl = "${pkgs.wireplumber}/bin/wpctl";
-  notify-send = "${pkgs.libnotify}/bin/notify-send";
-  grep = "${pkgs.gnugrep}/bin/grep";
+  wpctl = lib.getExe' wireplumber "wpctl";
+  notify-send = lib.getExe libnotify;
+  grep = lib.getExe gnugrep;
 in
-pkgs.writeShellScriptBin "audioctl" ''
+writeShellScriptBin "audioctl" ''
   set -euo pipefail
 
   declare -A __MUTE_ICONS=(
