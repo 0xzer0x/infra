@@ -1,16 +1,12 @@
-{ ... }:
+{ lib, ... }:
 
 let
   # NOTE: User environment helper utilities
+  # NOTE: Dotted names enable nested features, e.g. "shell.fish" -> shell.fish.enable
   enableFeatures =
     features:
-    builtins.listToAttrs (
-      map (name: {
-        inherit name;
-        value = {
-          enable = true;
-        };
-      }) features
+    lib.foldl' lib.recursiveUpdate { } (
+      map (name: lib.setAttrByPath (lib.splitString "." name ++ [ "enable" ]) true) features
     );
 
   desktopConfiguration =

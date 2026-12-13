@@ -108,7 +108,7 @@ let
     gopass = "󰟵";
     pi = "";
   };
-  iconTable = concatStringsSep "" (
+  iconTable = concatStrings (
     mapAttrsToList (cmd: icon: "#{?#{==:#{pane_current_command},${cmd}},${icon},}") icons
   );
   # NOTE: Powerline window entry: empty text block, then number block with "<name>(#<index>)"

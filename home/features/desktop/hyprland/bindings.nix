@@ -13,6 +13,9 @@ let
   terminalExtraArgs = if (terminalName == "kitty") then " --single-instance" else "";
   terminal = lib.getExe pkgs.${terminalName};
   term = "${terminal}${terminalExtraArgs}";
+  audioctl = lib.getExe (
+    pkgs.audioctl.override { highlightColor = config.features.colorscheme.palette.bright_blue; }
+  );
   menu = "${lib.getExe pkgs.rofi} -show drun -show-icons";
   passmenu = "${configHome}/rofi/runners/passmenu";
   powermenu = "${configHome}/rofi/runners/powermenu";
@@ -20,12 +23,11 @@ let
   screenshot = "${configHome}/rofi/runners/screenshot";
   screenrec = "${configHome}/rofi/runners/screenrec";
   pickemoji = "${configHome}/rofi/runners/pickemoji";
-  volup = "audioctl sink inc";
-  voldown = "audioctl sink dec";
-  voltoggle = "audioctl sink toggle";
-  mictoggle = "audioctl source toggle";
+  volup = "${audioctl} sink inc";
+  voldown = "${audioctl} sink dec";
+  voltoggle = "${audioctl} sink toggle";
+  mictoggle = "${audioctl} source toggle";
   files = "${term} yazi";
-  code = "${term} tmux -N new-session nvim";
   browser = lib.getExe' config.programs.zen-browser.package "zen-beta";
   slack = "${lib.getExe pkgs.slack} --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform=wayland";
   notes = "${lib.getExe pkgs.obsidian} --enable-features=WaylandWindowDecorations";
@@ -296,15 +298,6 @@ in
                 action = ''
                   function()
                     hl.dispatch(hl.dsp.exec_cmd("${browser}"))
-                    hl.dispatch(hl.dsp.submap("reset"))
-                  end
-                '';
-              }
-              {
-                key = "C";
-                action = ''
-                  function()
-                    hl.dispatch(hl.dsp.exec_cmd("${code}"))
                     hl.dispatch(hl.dsp.submap("reset"))
                   end
                 '';

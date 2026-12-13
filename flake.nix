@@ -60,7 +60,7 @@
       lib = import ./lib { inherit (nixpkgs) lib; };
       overlays = import ./overlays { inherit inputs; };
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
-      packages.${system} = import ./pkgs nixpkgs.legacyPackages.${system};
+      packages.${system} = import ./pkgs { pkgs = nixpkgs.legacyPackages.${system}; };
       homeManagerModules = import ./modules/home-manager;
       nixosConfigurations = {
         younix = nixosSystem {
