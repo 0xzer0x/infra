@@ -8,7 +8,6 @@
 with lib;
 let
   cfg = config.features.cli.tmux;
-  yaziEnabled = config.features.cli.yazi.enable;
 in
 {
   options.features.cli.tmux.enable = mkEnableOption "Enable TMUX configuration";
@@ -56,6 +55,9 @@ in
         set -ga terminal-overrides ',*:Setulc=\E[58::2::%p1%{65536}%/%d::%p1%{256}%/%{255}%&%d::%p1%{255}%&%d%;m'
         # Allow programs to change the window name
         set -g allow-rename off
+        # Terminal window title
+        set -g set-titles on
+        set -g set-titles-string '#S:#I - #W'
         # Destroy window when program exits
         set -g remain-on-exit off
         # Automatic renumbering of windows
@@ -65,15 +67,12 @@ in
         # Enable extended keys (required for Pi agent)
         set -g extended-keys on
         set -g extended-keys-format csi-u
-        # Prefix mode keybind
-        set -g prefix C-g
+        # Yazi fixes
+        set -g allow-passthrough on
         # Don't pass bells to the terminal (no bell sound)
         set -g bell-action none
-
-        ${
-          # NOTE: Yazi Tmux fixes
-          lib.optionalString yaziEnabled "set -g allow-passthrough on"
-        }
+        # Prefix mode keybind
+        set -g prefix C-g
 
         # user options
         set -g @copy_mode_on_scroll 1
