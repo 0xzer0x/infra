@@ -339,7 +339,7 @@ in
                 '';
               }
               {
-                key = "V";
+                key = "C";
                 action = ''
                   function()
                     hl.dispatch(hl.dsp.exec_cmd("cd /tmp && ${warp-taskbar}"))
