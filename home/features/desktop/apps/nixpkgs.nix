@@ -24,8 +24,8 @@ in
       qbittorrent
       localsend
       whatsie
+      onlyoffice-desktopeditors
       kdePackages.okular
-      stable.libreoffice
       stable.bottles
       stable.gimp
     ];
