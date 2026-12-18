@@ -47,12 +47,11 @@
         };
       };
     };
+
+    # D-Bus API secret service provider
+    oo7.enable = true;
   };
 
   # NOTE: Disable auto-start for tailscale
   systemd.services.tailscaled.wantedBy = lib.mkForce [ ];
-
-  # NOTE: Auto-decrypt Gnome keyring on greetd login
-  services.gnome.gnome-keyring.enable = true;
-  security.pam.services.login.enableGnomeKeyring = true;
 }
