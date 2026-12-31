@@ -19,11 +19,11 @@ in
           let
             githubUser = {
               email = "32334265+0xzer0x@users.noreply.github.com";
-              signingKey = "6C64E54946AA83A7EBBFBDD764D4BFCC42B0666B";
+              signingKey = "BC1D649B6BBB5688C340BC9A351A211452609055";
             };
             gitlabUser = {
               email = "11070545-0xzer0x@users.noreply.gitlab.com";
-              signingKey = "D7AFCE504088C562CB23D7A6B00C69DE35648C40";
+              signingKey = "5603EF4A4522D88C84EF5B4C3FB9FC2625A55F95";
             };
           in
           [
