@@ -107,6 +107,9 @@ in
           "zen.theme.accent-color" = palette.dark_background;
           "zen.theme.gradient.show-custom-colors" = true;
           "zen.theme.content-element-separation" = 0;
+          # NOTE: Auto (2) keys Zen's own chrome colors on the GTK theme, not
+          # prefers-color-scheme like userChrome, leaving parts of the sidebar light
+          "zen.view.window.scheme" = 0;
           "zen.urlbar.behavior" = "normal";
           "zen.urlbar.replace-newtab" = false;
           "zen.view.experimental-no-window-controls" = true;
