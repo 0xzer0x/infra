@@ -51,6 +51,8 @@ in
             MOZ_ENABLE_WAYLAND = "1";
           };
         };
+
+        "org.onlyoffice.desktopeditors".Context.sockets = [ "x11" ];
       };
 
       update.auto = {
