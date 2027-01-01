@@ -135,6 +135,11 @@
     background-color: #181825 !important;
   }
 
+  /* Zen 1.28 derives this from the space gradient, not --zen-primary-color */
+  .urlbarView .urlbarView-row[selected] {
+    background-color: #89b4fa !important;
+  }
+
   #zen-toast-container .zen-toast label,
   #zen-toast-container .zen-toast button .button-icon,
   #urlbar-search-mode-indicator,
