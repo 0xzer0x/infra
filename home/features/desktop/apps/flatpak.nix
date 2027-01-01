@@ -20,7 +20,6 @@ in
         "org.gtk.Gtk3theme.adw-gtk3-dark"
         "io.github._0xzer0x.qurancompanion"
         "com.rustdesk.RustDesk"
-        "org.onlyoffice.desktopeditors"
       ];
 
       overrides = {
@@ -51,8 +50,6 @@ in
             MOZ_ENABLE_WAYLAND = "1";
           };
         };
-
-        "org.onlyoffice.desktopeditors".Context.sockets = [ "x11" ];
       };
 
       update.auto = {
