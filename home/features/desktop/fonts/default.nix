@@ -23,6 +23,7 @@ in
       [
         sf-pro
         sf-arabic
+        corefonts
         liberation_ttf
         open-sans
         fira-go
