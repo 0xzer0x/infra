@@ -9,18 +9,7 @@
 let
   cfg = config.features.desktop.apps;
   inherit (lib) mkIf;
-  inherit (config.lib.colorscheme) palette rgb;
-  # NOTE: { red, green, blue } decimal channels of a color
-  rgbOf =
-    color:
-    let
-      channels = map lib.toInt (lib.splitString ", " (rgb color));
-    in
-    {
-      red = lib.elemAt channels 0;
-      green = lib.elemAt channels 1;
-      blue = lib.elemAt channels 2;
-    };
+  inherit (config.lib.colorscheme) palette;
 in
 {
   imports = [ inputs.zen-browser.homeModules.default ];
@@ -120,24 +109,6 @@ in
           # NOTE: Floating Status Bar
           "906c6915-5677-48ff-9bfc-096a02a72379"
         ];
-
-        spacesForce = true;
-        spaces = {
-          Space = {
-            id = "f1b6fb21-0b09-42c9-8850-9c5598917783";
-            theme = {
-              type = "gradient";
-              opacity = 1.0;
-              colors = [
-                {
-                  algorithm = "floating";
-                  type = "explicit-lightness";
-                  inherit (rgbOf palette.dark_background) red green blue;
-                }
-              ];
-            };
-          };
-        };
 
         pinsForce = true;
         pinsForceAction = "remove";
